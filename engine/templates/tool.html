@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<nav class="crumbs"><a href="/">ホーム</a> › <a href="/{{ tool.category }}/">{{ category.name }}</a> › {{ tool.name }}</nav>
+<article>
+  <h1>{{ tool.name }}</h1>
+  <p class="lead">{{ tool.lead }}</p>
+  <div class="tool" id="tool-{{ tool.js }}" data-tool="{{ tool.js }}">
+    <noscript><p>このツールの利用にはJavaScriptが必要です。</p></noscript>
+  <div class="skel" aria-hidden="true"><i class="s"></i><i></i><i></i><i class="b"></i></div></div>
+  <section class="faq">
+    <h2>よくある質問</h2>
+    {% for f in tool.faq %}
+    <details open><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>
+    {% endfor %}
+  </section>
+  {% set ad_pos = 'in_article' %}{% include "ad.html" with context %}
+  <section class="related">
+    <h2>関連する解説記事</h2>
+    <ul class="articles">
+      {% for a in related_articles[:8] %}<li><a href="{{ a.url }}">{{ a.title }}</a><small>{{ a.date }}</small></li>{% endfor %}
+    </ul>
+  </section>
+  <section class="small muted">
+    <h2>計算の前提</h2>
+    <p>{{ site.basis_note | default('公的統計の一次資料に基づいて計算しています') }}(データ更新日 {{ meta.updated }})。
+    出典: {% for k, u in meta.sources.items() %}<a href="{{ u }}" rel="nofollow noopener" target="_blank">{{ k }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+  </section>
+</article>
+{% endblock %}

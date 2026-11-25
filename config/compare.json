@@ -1,0 +1,381 @@
+{
+  "key": "compare",
+  "site_name": "同世代くらべ",
+  "tagline": "あなたの年収・貯金は、同い年の中で上位何%?",
+  "base_url": "https://hibiking0801-del.github.io/dosedai-kurabe",
+  "lang": "ja",
+  "description": "国税庁・厚生労働省・J-FLECの公的統計で、年齢別・男女別の年収と貯金の平均・中央値を一覧。自分の位置が上位何%かを10秒で診断。転職で年収が上がる確率も年齢別に。",
+  "author": "同世代くらべ 編集部",
+  "app_category": "FinanceApplication",
+  "data_label": "統計データ",
+  "tools_label": "診断ツール",
+  "basis_note": "国税庁・厚生労働省・J-FLECの最新公表値をもとに推計しています",
+  "about_blurb": "国税庁「民間給与実態統計調査」、厚生労働省「賃金構造基本統計調査」「雇用動向調査」(e-Stat経由の都道府県別・職種別表を含む)、J-FLEC「家計の金融行動に関する世論調査」の一次資料をもとに、年齢別・男女別の年収と貯蓄の実態を整理し、診断ツールと解説記事を提供するサイトです。",
+  "adsense": {
+    "client": "",
+    "auto_ads": true,
+    "slots": {
+      "top": "",
+      "in_article": "",
+      "sidebar": ""
+    },
+    "preview_boxes": true,
+    "_how": "client に ca-pub-から始まるIDを入れると、AdSense の読み込み・サイト確認タグ・ads.txt が有効になる。slots は手動広告ユニットのID(空なら自動広告だけ)"
+  },
+  "analytics": {
+    "ga4": "",
+    "consent_eea": true,
+    "_how": "ga4 に G-から始まる測定IDを入れる。EEA・英国・スイスは同意まで denied で始まる"
+  },
+  "categories": [
+    {
+      "key": "age",
+      "name": "年齢別の年収",
+      "description": "22歳〜39歳まで1歳刻みで、平均年収・中央値・分布を男女別に。"
+    },
+    {
+      "key": "savings",
+      "name": "年齢別の貯金",
+      "description": "20代・30代の貯金(金融資産)の平均・中央値と『貯金ゼロ』の割合。"
+    },
+    {
+      "key": "tenshoku",
+      "name": "転職と年収",
+      "description": "転職で年収が上がった人の割合、企業規模・学歴・役職による差。"
+    },
+    {
+      "key": "pref",
+      "name": "都道府県別",
+      "description": "47都道府県の20代・30代の年収を、男女別・企業規模別に。"
+    },
+    {
+      "key": "job",
+      "name": "職種別",
+      "description": "約140職種の年齢別の年収と、20代後半の年収ランキング。"
+    },
+    {
+      "key": "zangyo",
+      "name": "残業時間",
+      "description": "業種別・職種別の20代・30代の残業時間と時給換算。"
+    }
+  ],
+  "generation": {
+    "persona": "あなたは公的統計(国税庁・厚労省・J-FLEC)を読み解く編集者です。読者は22〜32歳の会社員で、『同い年の人はいくらもらっていて、自分はどの位置なのか』『転職すべきか』を今すぐ知りたい。平均と中央値の違い、年齢×性別の差、転職で上がる確率を、渡された数値だけで具体的に示す。",
+    "model": "claude-opus-5-5",
+    "articles_per_run": 2,
+    "min_chars": 1800,
+    "max_chars": 4500,
+    "require_sources": true
+  },
+  "guardrails": {
+    "_why": "欲を刺激する演出はOK、だます設計はNG。違反はビルドを失敗させる(engine/guard.py)",
+    "banned_words": [
+      "負け組",
+      "勝ち組",
+      "底辺",
+      "人生終了",
+      "人生詰み",
+      "終わってる",
+      "情弱",
+      "貧乏人",
+      "低能",
+      "ゴミ",
+      "クズ",
+      "恥ずかしい年収",
+      "ヤバい年収"
+    ],
+    "affiliate_allowed_categories": [
+      "career",
+      "skill",
+      "bank_savings",
+      "nisa_securities",
+      "budget_app",
+      "credit_card"
+    ],
+    "affiliate_blocked_categories": [
+      "consumer_loan",
+      "card_loan",
+      "fx",
+      "binary_option",
+      "crypto_leverage",
+      "info_product",
+      "gambling",
+      "mlm"
+    ],
+    "share_buckets": [
+      1,
+      3,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50
+    ],
+    "share_age_range": [
+      20,
+      39
+    ],
+    "noindex_no_ads": true,
+    "audience_rules": {
+      "credit_card": "top30"
+    },
+    "_credit_card": "クレジットカードは年収診断で上位30%以内の結果にだけ出す。リボ払い・キャッシングを主な訴求とするカード、消費者金融・カードローンは不可"
+  },
+  "affiliates": {
+    "career": {
+      "category": "career",
+      "name": "",
+      "url": "",
+      "note": "転職エージェント等。URLを入れると、年収が中央値未満の人の『次の一手』の下に PR 表示付きで出る"
+    },
+    "credit_card": {
+      "category": "credit_card",
+      "audience": "top30",
+      "name": "",
+      "url": "",
+      "note": "ゴールド・プラチナカード比較(/card/)への導線の下に PR 表示で出る。個別カードのアフィリエイトURLは data/cards.json の aff_url に入れる"
+    }
+  },
+  "share": {
+    "hashtag": "同世代くらべ"
+  },
+  "logo_sub": "同い年の中で、自分の位置がわかる",
+  "header_cta": {
+    "label": "10秒で診断する",
+    "url": "/#check"
+  },
+  "footer_note": "数値は国税庁「民間給与実態統計調査」、厚生労働省「賃金構造基本統計調査」「雇用動向調査」、J-FLEC「家計の金融行動に関する世論調査」からの推計です。個人の状況により実際とは異なります。",
+  "menu": [
+    {
+      "name": "診断する",
+      "icon": "income",
+      "items": [
+        [
+          "年収 上位何%診断",
+          "/age/income/"
+        ],
+        [
+          "貯金 上位何%診断",
+          "/savings/savings/"
+        ],
+        [
+          "残業時間診断",
+          "/zangyo/"
+        ],
+        [
+          "転職で年収が上がる確率",
+          "/tenshoku/up/"
+        ]
+      ]
+    },
+    {
+      "name": "年齢別の年収",
+      "icon": "age",
+      "url": "/age/",
+      "ages": [
+        22,
+        39
+      ],
+      "items": []
+    },
+    {
+      "name": "都道府県別",
+      "icon": "pref",
+      "url": "/pref/",
+      "items": [
+        [
+          "47都道府県ランキング",
+          "/pref/"
+        ],
+        [
+          "都道府県で年収対決",
+          "/pref/#vs=tokyo,aichi"
+        ],
+        [
+          "東京都",
+          "/pref/tokyo/"
+        ],
+        [
+          "大阪府",
+          "/pref/osaka/"
+        ],
+        [
+          "愛知県",
+          "/pref/aichi/"
+        ],
+        [
+          "福岡県",
+          "/pref/fukuoka/"
+        ]
+      ]
+    },
+    {
+      "name": "職種別",
+      "icon": "job",
+      "url": "/job/",
+      "items": [
+        [
+          "職種別ランキング",
+          "/job/"
+        ],
+        [
+          "職種で年収対決",
+          "/job/"
+        ]
+      ]
+    },
+    {
+      "name": "貯金",
+      "icon": "savings",
+      "url": "/savings/",
+      "items": [
+        [
+          "20代の貯金",
+          "/savings/20s/"
+        ],
+        [
+          "30代の貯金",
+          "/savings/30s/"
+        ]
+      ]
+    },
+    {
+      "name": "残業時間",
+      "icon": "clock",
+      "url": "/zangyo/",
+      "items": [
+        [
+          "業種別の残業ランキング",
+          "/zangyo/"
+        ],
+        [
+          "残業時間診断",
+          "/zangyo/check/"
+        ],
+        [
+          "情報通信業の残業",
+          "/zangyo/jouhoutsuushin-gyou/"
+        ],
+        [
+          "医療・福祉の残業",
+          "/zangyo/iryou-fukushi/"
+        ],
+        [
+          "建設業の残業",
+          "/zangyo/kensetsu-gyou/"
+        ]
+      ]
+    },
+    {
+      "name": "転職と年収",
+      "icon": "up",
+      "url": "/tenshoku/",
+      "items": [
+        [
+          "転職で上がる確率",
+          "/tenshoku/up/"
+        ],
+        [
+          "企業規模別の月給",
+          "/tenshoku/scale/"
+        ],
+        [
+          "学歴別の初任給",
+          "/tenshoku/gakureki/"
+        ],
+        [
+          "役職別の月給",
+          "/tenshoku/yakushoku/"
+        ],
+        [
+          "転職と賃金の推移",
+          "/tenshoku/di/"
+        ]
+      ]
+    },
+    {
+      "name": "解説記事",
+      "icon": "article",
+      "url": "/articles/",
+      "items": []
+    }
+  ],
+  "hero_variants": [
+    {
+      "id": "rank",
+      "l1": [
+        "同い年の",
+        "中で、"
+      ],
+      "l2": [
+        "あなたは",
+        "何番目?"
+      ],
+      "sub": "年収と貯金を国税庁・厚生労働省の統計とくらべて、同い年100人の中での位置を10秒で出します。"
+    },
+    {
+      "id": "avg",
+      "l1": [
+        "その年収、",
+        ""
+      ],
+      "l2": [
+        "同い年の平均より",
+        "上? 下?"
+      ],
+      "sub": "「平均」より上だと思っていても、本当の真ん中は別の数字。10秒で答え合わせ。"
+    },
+    {
+      "id": "now",
+      "l1": [
+        "本当に、",
+        ""
+      ],
+      "l2": [
+        "今の",
+        "ままでいいの?"
+      ],
+      "sub": "同い年は、いくらもらって、いくら貯めて、何時間残業している? 自分の位置を確かめる。"
+    },
+    {
+      "id": "100",
+      "l1": [
+        "同い年が",
+        "100人いたら、"
+      ],
+      "l2": [
+        "あなたは",
+        "何番目?"
+      ],
+      "sub": "年収・貯金・残業を、公的統計の同世代とくらべて10秒で。登録なし・無料。"
+    },
+    {
+      "id": "peer",
+      "l1": [
+        "周りは、",
+        ""
+      ],
+      "l2": [
+        "いくら",
+        "もらってる?"
+      ],
+      "sub": "気になるけど聞けない同世代の年収。国税庁と厚生労働省の統計で、こっそり確かめる。"
+    }
+  ],
+  "search_console": {
+    "verification": ""
+  },
+  "operator": {
+    "name": "",
+    "email": "",
+    "form_url": "",
+    "_how": "公開前に必ず設定。空のまま AdSense を有効にするとビルドが止まる"
+  },
+  "legal": {
+    "effective": "2026-11-17",
+    "updated": "2026-11-17"
+  }
+}

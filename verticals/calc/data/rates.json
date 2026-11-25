@@ -1,0 +1,155 @@
+{
+ "_meta": {
+  "effective_year": 2025,
+  "updated": "2026-11-15",
+  "note": "税率・料率は各公的機関の公表値。値は engine/sources.py が公式ページの更新を検知すると差分候補として data/pending/ に書き出し、人間の承認後に本ファイルへ反映する(自動上書きはしない)。",
+  "sources": {
+   "所得税率": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm",
+   "給与所得控除": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm",
+   "基礎控除": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm",
+   "退職所得": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1420.htm",
+   "厚生年金保険料率": "https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/ryogakuhyo/index.html",
+   "協会けんぽ料率": "https://www.kyoukaikenpo.or.jp/g7/cat330/sb3130/",
+   "雇用保険料率": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000108634.html",
+   "年金額": "https://www.nenkin.go.jp/oshirase/taisetu/index.html",
+   "住宅金融支援機構": "https://www.jhf.go.jp/"
+  }
+ },
+ "income_tax_brackets": [
+  {
+   "upto": 1950000,
+   "rate": 0.05,
+   "deduction": 0
+  },
+  {
+   "upto": 3300000,
+   "rate": 0.1,
+   "deduction": 97500
+  },
+  {
+   "upto": 6950000,
+   "rate": 0.2,
+   "deduction": 427500
+  },
+  {
+   "upto": 9000000,
+   "rate": 0.23,
+   "deduction": 636000
+  },
+  {
+   "upto": 18000000,
+   "rate": 0.33,
+   "deduction": 1536000
+  },
+  {
+   "upto": 40000000,
+   "rate": 0.4,
+   "deduction": 2796000
+  },
+  {
+   "upto": null,
+   "rate": 0.45,
+   "deduction": 4796000
+  }
+ ],
+ "reconstruction_surtax": 0.021,
+ "salary_deduction": [
+  {
+   "upto": 1900000,
+   "formula": "max(650000, 0)",
+   "min": 650000,
+   "rate": 0.4,
+   "sub": 100000
+  },
+  {
+   "upto": 3600000,
+   "rate": 0.3,
+   "add": 80000
+  },
+  {
+   "upto": 6600000,
+   "rate": 0.2,
+   "add": 440000
+  },
+  {
+   "upto": 8500000,
+   "rate": 0.1,
+   "add": 1100000
+  },
+  {
+   "upto": null,
+   "fixed": 1950000
+  }
+ ],
+ "basic_deduction": {
+  "income_tax": [
+   {
+    "income_upto": 1320000,
+    "amount": 950000
+   },
+   {
+    "income_upto": 3360000,
+    "amount": 880000
+   },
+   {
+    "income_upto": 4890000,
+    "amount": 680000
+   },
+   {
+    "income_upto": 6550000,
+    "amount": 630000
+   },
+   {
+    "income_upto": 23500000,
+    "amount": 580000
+   },
+   {
+    "income_upto": 24000000,
+    "amount": 480000
+   },
+   {
+    "income_upto": 24500000,
+    "amount": 320000
+   },
+   {
+    "income_upto": 25000000,
+    "amount": 160000
+   },
+   {
+    "income_upto": null,
+    "amount": 0
+   }
+  ],
+  "resident_tax": 430000,
+  "_note": "所得税の基礎控除は2025年分改正後(合計所得2,350万円以下で58万円、低所得帯は上乗せ)。住民税は43万円。"
+ },
+ "resident_tax": {
+  "rate": 0.1,
+  "per_capita": 5000,
+  "_note": "均等割4,000円+森林環境税1,000円"
+ },
+ "social_insurance": {
+  "health_rate_employee": 0.05,
+  "care_rate_employee": 0.008,
+  "pension_rate_employee": 0.0915,
+  "employment_rate_employee": 0.0055,
+  "health_cap_monthly": 1390000,
+  "pension_cap_monthly": 650000,
+  "_note": "協会けんぽ全国平均(都道府県で±0.5pt)、介護は40〜64歳、厚生年金18.3%の折半、雇用保険は一般事業の労働者負担分(2025年度)。標準報酬月額の等級表は簡略化し実額ベースで計算。"
+ },
+ "pension": {
+  "basic_full_annual": 831700,
+  "basic_months_full": 480,
+  "kosei_coefficient": 0.005481,
+  "deferral_rate_per_month": 0.007,
+  "early_rate_per_month": 0.004,
+  "_note": "老齢基礎年金 2025年度満額(69歳以下)。厚生年金の報酬比例部分は 平均標準報酬額×5.481/1000×加入月数(2003年4月以降分)。"
+ },
+ "retirement": {
+  "deduction_per_year_upto20": 400000,
+  "deduction_min": 800000,
+  "deduction_base_over20": 8000000,
+  "deduction_per_year_over20": 700000,
+  "_note": "勤続5年以下の役員等・短期退職手当等の特例は未対応。"
+ }
+}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="prose share-landing">
+  <p class="muted">友だちの診断結果</p>
+  <h1>{{ page.h1 }}</h1>
+
+  <p class="lead">{{ page.lead | safe }}</p>
+  <h2>あなたは同世代の中で上位何%?</h2>
+  <div class="tool" id="tool-{{ page.tool_js }}" data-tool="{{ page.tool_js }}" {% for k, v in (page.tool_preset or {}).items() %}data-{{ k }}="{{ v }}" {% endfor %}><div class="skel" aria-hidden="true"><i class="s"></i><i></i><i></i><i class="b"></i></div></div>
+  <p class="small muted">シェアされた結果には年収・貯金の金額は含まれていません。数値は国税庁・厚生労働省・J-FLECの公的統計からの推計です。</p>
+  <p><a href="{{ page.more_url }}">{{ page.more_label }}</a></p>
+</article>
+{% endblock %}

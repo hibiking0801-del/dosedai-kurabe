@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<nav class="crumbs"><a href="/">ホーム</a>{% for c in page.crumbs %} › <a href="{{ c.url }}">{{ c.name }}</a>{% endfor %}</nav>
+<article class="prose">
+  <h1>{{ page.h1 | default(page.title) }}</h1>
+  {% if page.lead %}<p class="lead">{{ page.lead | safe }}</p>{% endif %}
+  {% if page.kpis %}<div class="kpis">{% for k in page.kpis %}<div class="kpi"><span>{{ k.label }}</span><b>{{ k.value }}</b><small>{{ k.sub }}</small></div>{% endfor %}</div>{% endif %}
+  {% if page.widget_html %}{{ page.widget_html | safe }}{% endif %}
+  {% if page.tool_js %}<div class="tool" id="tool-{{ page.tool_js }}" data-tool="{{ page.tool_js }}" {% for k, v in (page.tool_preset or {}).items() %}data-{{ k }}="{{ v }}" {% endfor %}><div class="skel" aria-hidden="true"><i class="s"></i><i></i><i></i><i class="b"></i></div></div>{% endif %}
+  {% for s in page.sections %}
+    {% if loop.index == 2 %}{% set ad_pos = 'in_article' %}{% include "ad.html" with context %}{% endif %}
+    <section><h2>{{ s.h2 }}</h2>{{ s.html | safe }}</section>
+  {% endfor %}
+  {% if page.articles %}<section class="related"><h2>解説記事</h2><ul class="articles">{% for a in page.articles %}<li><a href="{{ a.url }}">{{ a.title }}</a><small>{{ a.date }}</small></li>{% endfor %}</ul></section>{% endif %}
+  {% if page.faq %}<section class="faq"><h2>よくある質問</h2>{% for f in page.faq %}<details open><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>{% endfor %}</section>{% endif %}
+  {% if page.links %}<section class="related"><h2>{{ page.links_title | default('関連ページ') }}</h2><ul class="chips">{% for l in page.links %}<li><a href="{{ l.url }}">{{ l.name }}</a></li>{% endfor %}</ul></section>{% endif %}
+  <section class="small muted"><h2>データの出典</h2><p>{% for s in page.sources %}<a href="{{ s.url }}" rel="nofollow noopener" target="_blank">{{ s.name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}<br>{{ page.method_note }}</p></section>
+</article>
+{% endblock %}

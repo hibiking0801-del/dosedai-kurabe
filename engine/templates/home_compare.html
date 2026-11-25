@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon, chev %}
+{% block main %}
+{% set H = page.home %}
+<section class="hero">
+  <svg class="hero-poly" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <polygon points="0,0 380,0 160,260" fill="#fff" opacity=".05"/><polygon points="380,0 760,0 520,210" fill="#9cc1e3" opacity=".10"/>
+    <polygon points="760,0 1200,0 1200,180 980,260" fill="#fff" opacity=".06"/><polygon points="160,260 520,210 300,520" fill="#9cc1e3" opacity=".08"/>
+    <polygon points="980,260 1200,180 1200,560" fill="#fff" opacity=".05"/><polygon points="520,210 980,260 760,600" fill="#fff" opacity=".04"/>
+    <polygon points="0,420 300,520 0,640" fill="#9cc1e3" opacity=".10"/><polygon points="760,600 1200,560 1200,640 700,640" fill="#fff" opacity=".05"/>
+    <g stroke="#fff" stroke-opacity=".12" fill="none"><path d="M160 260L380 0M160 260L520 210L760 0M520 210L300 520M520 210L980 260L1200 180M980 260L760 600M300 520L760 600"/></g>
+  </svg>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      {% set hv = H.hero_variants[0] %}
+      <h1 class="hero-eyebrow">{{ H.seo_h1 }}</h1>
+      <p class="hero-h" data-variants='{{ H.hero_variants | tojson }}'><span class="l1">{{ hv.l1[0] }}<small>{{ hv.l1[1] }}</small></span><span class="l2"><small>{{ hv.l2[0] }}</small>{{ hv.l2[1] }}</span></p>
+      <p class="hero-sub">{{ hv.sub }}</p>
+      <ol class="steps hero-steps" aria-label="診断の流れ"><li class="step"><b>1</b>年齢と性別</li><li class="step"><b>2</b>年収を入れる</li><li class="step"><b>3</b>上位何%かがわかる</li></ol>
+      <form class="quick" id="check" autocomplete="off">
+        <fieldset class="q-seg q-mode"><legend>入力方法</legend>
+          <label><input type="radio" name="mode" value="y" checked><span>年収で</span></label>
+          <label><input type="radio" name="mode" value="m"><span>月収で</span></label>
+        </fieldset>
+        <div class="q-row">
+          <label class="q-f"><span>年齢</span><select name="age">{% for a in range(20, 40) %}<option value="{{ a }}" {% if a == 25 %}selected{% endif %}>{{ a }}歳</option>{% endfor %}</select></label>
+          <label class="q-f q-inc q-y"><span>年収(額面・ボーナス込み)</span><span class="q-yen"><input name="inc" type="number" inputmode="numeric" min="1" max="9999" step="1" placeholder="例 400"><em>万円</em></span></label>
+          <label class="q-f q-inc q-m" hidden><span>月収(額面・残業代込み)</span><span class="q-yen"><input name="mon" type="number" inputmode="decimal" min="1" max="999" step="0.1" placeholder="例 25"><em>万円</em></span></label>
+        </div>
+        <label class="q-f q-m q-bon" hidden><span>ボーナス(年間)</span><select name="bon"><option value="avg">わからない(同年代の平均で計算)</option><option value="0">なし</option><option value="1">1か月分</option><option value="2">2か月分</option><option value="3">3か月分</option><option value="4">4か月分</option><option value="5">5か月分</option><option value="6">6か月分以上</option></select></label>
+        <fieldset class="q-seg"><legend>性別</legend>
+          <label><input type="radio" name="g" value="all" checked><span>指定しない</span></label>
+          <label><input type="radio" name="g" value="male"><span>男性</span></label>
+          <label><input type="radio" name="g" value="female"><span>女性</span></label>
+        </fieldset>
+        <button class="btn sun block q-go" type="submit">10秒で自分の位置を見る<span class="arr"></span></button>
+        <p class="q-note">入力した年収は、この端末の外に送信されません。</p>
+      </form>
+    </div>
+    <div class="hero-viz" aria-hidden="true">
+      <svg viewBox="0 0 420 300">
+        {% for b in H.bars %}<rect class="gbar" style="--i:{{ loop.index0 }}" x="{{ 20 + loop.index0 * 38 }}" y="{{ 250 - b.h }}" width="30" height="{{ b.h }}" rx="3" fill="{{ '#f2c14e' if b.me else ('#9cc1e3' if loop.index0 % 2 else '#e3eef8') }}" opacity="{{ 1 if b.me else 0.85 }}"/>{% endfor %}
+        <path d="M14 252H406" stroke="#fff" stroke-opacity=".5"/>
+        {% set mx = 20 + H.me_index * 38 + 15 %}
+        <g class="gpin" transform="translate({{ mx }},{{ 250 - H.me_h - 46 }})"><rect x="-34" y="-16" width="68" height="28" rx="14" fill="#fff"/><text x="0" y="3" text-anchor="middle" font-size="13" font-weight="700" fill="#1f4e79">あなた</text><path d="M-6 12L0 20L6 12" fill="#fff"/></g>
+        {% for l in H.bar_labels %}<text x="{{ 20 + l.i * 38 + 15 }}" y="272" text-anchor="middle" font-size="11" fill="#cfe0f2">{{ l.t }}</text>{% endfor %}
+        <text x="406" y="292" text-anchor="end" font-size="11" fill="#cfe0f2">{{ H.viz_caption }}</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div id="history-slot"></div>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-h"><p class="sec-en">Check</p><h2 class="sec-ja">気になるところから、くらべてみる</h2><p class="sec-lead">年収・貯金・残業・転職。どれも登録不要で、数字はすべて公的統計から計算しています。</p></div>
+    <div class="icards">
+      {% for t in tools %}
+      <a class="icard" href="/{{ t.category }}/{{ t.slug }}/"><div class="icard-box"><p class="icard-t">{{ t.name }}</p><p class="icard-en">{{ H.tool_en[t.js] }}</p>{{ icon(t.icon, 84) }}{{ chev() }}</div><p class="icard-d">{{ H.tool_desc[t.js] }}</p></a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sec points">
+  <div class="wrap">
+    <div class="sec-h"><p class="sec-en">Points</p><h2 class="sec-ja">このサイトでわかること</h2></div>
+    <ul class="pts">{% for p in H.points %}<li><a href="{{ p.url }}"><b>{{ p.k }}</b><span>{{ p.d }}</span></a></li>{% endfor %}</ul>
+  </div>
+</section>
+
+<section class="sec soft">
+  <div class="wrap">
+    <div class="sec-h"><p class="sec-en">By Age</p><h2 class="sec-ja">年齢から見る</h2><p class="sec-lead">自分の年齢を押すと、同い年の年収の分布と男女差がわかります。</p></div>
+    <div class="agechips">{% for a in H.ages %}<a href="/age/{{ a.age }}/"><b>{{ a.age }}<small>歳</small></b><span>平均 {{ a.mean }}万円</span></a>{% endfor %}</div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-h"><p class="sec-en">Ranking</p><h2 class="sec-ja">20代後半の年収ランキング</h2><p class="sec-lead">25〜29歳の推計年収(厚生労働省 賃金構造基本統計調査 {{ H.year }}年)。</p></div>
+    <div class="rcards">
+      {% for r in H.rankings %}
+      <div class="rcard">
+        <div class="rcard-h">{{ icon(r.icon, 44) }}<div><p class="rcard-t">{{ r.title }}</p><p class="rcard-en">{{ r.en }}</p></div></div>
+        <ol class="rlist">{% for it in r.top %}<li><span class="rk rk{{ loop.index }}">{{ loop.index }}</span><a href="{{ it.url }}">{{ it.name }}</a><b>{{ it.v }}万円</b></li>{% endfor %}</ol>
+        <p class="rlast">最下位 <a href="{{ r.last.url }}">{{ r.last.name }}</a> <b>{{ r.last.v }}万円</b></p>
+        <div class="rbtns"><a class="btn ghost" href="{{ r.url }}">ランキングを見る<span class="arr"></span></a><a class="btn" href="{{ r.vs_url }}">{{ icon('vs', 22) }}対決する</a></div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sec soft">
+  <div class="wrap">
+    <div class="sec-h"><p class="sec-en">Facts</p><h2 class="sec-ja">みんな口には出さない、同世代の数字</h2></div>
+    <div class="facts">{% for f in H.facts %}<a class="fact" href="{{ f.url }}"><b><span data-count="{{ f.num }}">{{ f.num }}</span><small>{{ f.unit }}</small></b><span>{{ f.label }}</span><em>{{ f.src }}</em>{{ chev() }}</a>{% endfor %}</div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-h"><p class="sec-en">Articles</p><h2 class="sec-ja">解説記事</h2></div>
+    {% set ad_pos = 'top' %}{% include "ad.html" with context %}
+    <div class="acards">{% for a in latest_articles[:6] %}<a class="acard" href="{{ a.url }}"><span class="acat">{{ a.category_name }}</span><p>{{ a.title }}</p><small>{{ a.date }}</small></a>{% endfor %}</div>
+    <p style="text-align:center;margin-top:28px"><a class="btn ghost" href="/articles/">記事をすべて見る<span class="arr"></span></a></p>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<nav class="crumbs"><a href="/">ホーム</a> › <a href="/{{ article.category }}/">{{ article.category_name }}</a> › 解説</nav>
+<article class="prose">
+  <h1>{{ article.title }}</h1>
+  <p class="meta">公開 {{ article.date }}{% if article.updated and article.updated != article.date %} · 更新 {{ article.updated }}{% endif %} · {{ site.author }}</p>
+  {% if article.tool %}<p class="cta"><a class="btn" href="{{ article.tool_url }}">→ {{ article.tool_name }}で自分の数字を計算する</a></p>{% endif %}
+  {{ article.html | safe }}
+  {% set ad_pos = 'in_article' %}{% include "ad.html" with context %}
+  {% if article.sources %}
+  <section class="sources"><h2>参考・出典</h2><ul>{% for s in article.sources %}<li><a href="{{ s.url }}" rel="nofollow noopener" target="_blank">{{ s.title }}</a></li>{% endfor %}</ul></section>
+  {% endif %}
+  {% if article.tool %}<p class="cta"><a class="btn" href="{{ article.tool_url }}">{{ article.tool_name }}を開く</a></p>{% endif %}
+</article>
+<section class="related">
+  <h2>同じカテゴリの記事</h2>
+  <ul class="articles">{% for a in related_articles[:8] %}<li><a href="{{ a.url }}">{{ a.title }}</a><small>{{ a.date }}</small></li>{% endfor %}</ul>
+</section>
+{% endblock %}

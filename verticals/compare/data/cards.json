@@ -1,0 +1,23 @@
+{
+  "_meta": {
+    "checked": "2026-11-24",
+    "note": "年会費は各社公式サイトで確認した値(税込)。変わりやすいポイント還元率・入会特典は載せない。checked から180日を過ぎるとビルドが警告を出すので、公式サイトで確認して更新すること。aff_url はASPで承認されたリンクを入れる(空なら公式サイトへの通常リンク)"
+  },
+  "cards": [
+    {"slug": "smbc-gold-nl", "name": "三井住友カード ゴールド(NL)", "issuer": "三井住友カード", "tier": "ゴールド", "fee_year": 5500,
+     "fee_note": "年間100万円の利用で翌年以降の年会費が永年無料", "free_after_spend": 1000000, "family": "家族カード無料",
+     "official_url": "https://www.smbc-card.com/nyukai/card/gold-numberless.jsp", "aff_url": ""},
+    {"slug": "jcb-gold", "name": "JCBゴールド", "issuer": "JCB", "tier": "ゴールド", "fee_year": 11000,
+     "fee_note": "オンライン入会は初年度無料。2年連続で年間100万円以上の利用で上位カードへの招待条件", "family": "家族会員1名無料、2人目から1名1,100円",
+     "official_url": "https://www.jcb.co.jp/ordercard/kojin_card/gold2.html", "aff_url": ""},
+    {"slug": "amex-green", "name": "アメリカン・エキスプレス・グリーン・カード", "issuer": "アメリカン・エキスプレス", "tier": "スタンダード", "fee_year": 13200,
+     "fee_note": "月会費1,100円(年間13,200円)", "family": "家族カード1枚につき月会費550円",
+     "official_url": "https://www.americanexpress.com/ja-jp/credit-cards/compare-cards/", "aff_url": ""},
+    {"slug": "amex-gold-preferred", "name": "アメリカン・エキスプレス・ゴールド・プリファード・カード", "issuer": "アメリカン・エキスプレス", "tier": "ゴールド", "fee_year": 39600,
+     "fee_note": "", "family": "家族カード2枚まで無料、3枚目から1枚19,800円",
+     "official_url": "https://www.americanexpress.com/ja-jp/credit-cards/gold-preferred-card/", "aff_url": ""},
+    {"slug": "amex-platinum", "name": "アメリカン・エキスプレス・プラチナ・カード", "issuer": "アメリカン・エキスプレス", "tier": "プラチナ", "fee_year": 165000,
+     "fee_note": "", "family": "家族カード4枚まで無料",
+     "official_url": "https://www.americanexpress.com/ja-jp/credit-cards/platinum-card/", "aff_url": ""}
+  ]
+}

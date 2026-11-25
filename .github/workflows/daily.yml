@@ -1,0 +1,48 @@
+name: autonomous-publish
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 21 * * *"   # 毎日 06:00 JST
+  workflow_dispatch:
+    inputs:
+      vertical:
+        description: "vertical key (calc / pachislot / exam)"
+        default: "compare"
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency: { group: publish, cancel-in-progress: false }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      VERTICAL: ${{ github.event.inputs.vertical || 'compare' }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk   # OGP画像の日本語フォント
+      - run: pip install -r requirements.txt
+      - name: Monitor official sources & refresh topic queue
+        run: python engine/sources.py $VERTICAL
+      - name: Sync e-Stat tables (no API key needed; downloads only when e-Stat publishes new files)
+        if: env.VERTICAL == 'compare'
+        run: python engine/estat.py compare && python engine/stats_core.py
+      - name: Generate articles (quality-gated)
+        if: env.ANTHROPIC_API_KEY != '' && github.event_name != 'push'   # キー未登録・通常のpushでは記事生成をとばす
+        run: python engine/generate.py $VERTICAL
+      - name: Build static site
+        run: python engine/build.py $VERTICAL
+      - name: Commit generated content
+        run: |
+          git config user.name "autopublish-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add verticals/$VERTICAL/content verticals/$VERTICAL/data
+          git diff --cached --quiet || git commit -m "chore($VERTICAL): autonomous publish $(date -u +%F)"
+          git push || (git pull --rebase && git push)
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: public/${{ env.VERTICAL }} }
+      - uses: actions/deploy-pages@v4

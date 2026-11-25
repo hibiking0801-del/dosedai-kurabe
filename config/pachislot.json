@@ -1,0 +1,15 @@
+{
+  "key": "pachislot",
+  "_status": "stub — シミュレーション2〜3位。同じエンジンで走らせる場合の設定雛形。verticals/pachislot/ に data/tools.json(機種DB)・content/ を用意すれば build.py がそのまま使える",
+  "site_name": "機種スペック速報",
+  "tagline": "新台スペック・天井・設定判別を一覧で",
+  "base_url": "https://example.net",
+  "lang": "ja",
+  "description": "パチスロ・パチンコ新台のスペック、天井、設定判別要素を機種別に整理。メーカー公式発表をもとに自動更新。",
+  "author": "編集部",
+  "adsense": { "client": "", "auto_ads": true, "slots": { "top": "", "in_article": "", "sidebar": "" } },
+  "analytics": { "ga4": "" },
+  "categories": [ { "key": "slot", "name": "パチスロ", "description": "" }, { "key": "pachinko", "name": "パチンコ", "description": "" } ],
+  "generation": { "model": "claude-opus-5-5", "articles_per_run": 2, "min_chars": 1500, "max_chars": 4000, "require_sources": true,
+    "_risk": "AdSense『制限付きコンテンツ』扱いで広告主が減る。解析値の転載は権利者申立てリスクがあるためメーカー公式スペックのみ使う" }
+}

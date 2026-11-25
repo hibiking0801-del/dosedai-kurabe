@@ -1,0 +1,85 @@
+{
+ "queue": [
+  {
+   "title": "28歳の平均年収はいくら? 男女別の中央値と『上位30%』のライン",
+   "category": "age",
+   "tool": "income",
+   "priority": 5,
+   "reason": "エバーグリーン",
+   "added": "2026-11-16"
+  },
+  {
+   "title": "30歳で年収400万円は低い? 同い年の分布で見る位置",
+   "category": "age",
+   "tool": "income",
+   "priority": 5,
+   "reason": "エバーグリーン",
+   "added": "2026-11-16"
+  },
+  {
+   "title": "25歳の年収中央値と、300万円台が多数派である理由",
+   "category": "age",
+   "tool": "income",
+   "priority": 5,
+   "reason": "エバーグリーン",
+   "added": "2026-11-16"
+  },
+  {
+   "title": "年収500万円は何歳で平均を超える? 男女別の年齢カーブ",
+   "category": "age",
+   "tool": "income",
+   "priority": 5,
+   "reason": "エバーグリーン",
+   "added": "2026-11-16"
+  },
+  {
+   "title": "30歳で貯金100万円は少ない? 30代の中央値と貯金ゼロの割合",
+   "category": "savings",
+   "tool": "savings",
+   "priority": 5,
+   "reason": "エバーグリーン",
+   "added": "2026-11-16"
+  },
+  {
+   "title": "20代の貯金中央値が37万円という現実と、平均255万円との差の正体",
+   "category": "savings",
+   "tool": "savings",
+   "priority": 5,
+   "reason": "エバーグリーン",
+   "added": "2026-11-16"
+  },
+  {
+   "title": "転職で年収が上がる人は何割? 20代と30代前半の差",
+   "category": "tenshoku",
+   "tool": "up",
+   "priority": 5,
+   "reason": "エバーグリーン",
+   "added": "2026-11-16"
+  },
+  {
+   "title": "大企業に転職すると月給の中央値はいくら変わる? 企業規模別の分位数",
+   "category": "tenshoku",
+   "tool": "up",
+   "priority": 5,
+   "reason": "エバーグリーン",
+   "added": "2026-11-16"
+  },
+  {
+   "title": "係長・課長になると月給はいくら? 役職別の給与と平均年齢",
+   "category": "tenshoku",
+   "tool": "up",
+   "priority": 5,
+   "reason": "エバーグリーン",
+   "added": "2026-11-16"
+  },
+  {
+   "title": "女性の年収は30代で頭打ちになる? 年齢別の男女差を統計で見る",
+   "category": "age",
+   "tool": "income",
+   "priority": 5,
+   "reason": "エバーグリーン",
+   "added": "2026-11-16"
+  }
+ ],
+ "done": []
+}

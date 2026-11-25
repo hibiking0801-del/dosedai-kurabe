@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>{{ site.site_name }}</h1>
+  <p class="lead">{{ site.tagline }}</p>
+</section>
+<section class="grid">
+  {% for t in tools %}
+  <a class="card" href="/{{ t.category }}/{{ t.slug }}/">
+    <h2>{{ t.name }}</h2>
+    <p>{{ t.lead }}</p>
+  </a>
+  {% endfor %}
+</section>
+{% set ad_pos = 'top' %}{% include "ad.html" with context %}
+<section>
+  <h2>最新の解説記事</h2>
+  <ul class="articles">
+    {% for a in latest_articles[:10] %}
+    <li><a href="{{ a.url }}">{{ a.title }}</a><p>{{ a.description }}</p><small>{{ a.date }} · {{ a.category_name }}</small></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

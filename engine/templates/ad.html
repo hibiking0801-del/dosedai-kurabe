@@ -1,0 +1,8 @@
+{% if site.adsense.client and not page.noindex %}
+<div class="ad"><div class="ad-label">スポンサーリンク</div><div data-ad-pos="{{ ad_pos | default('sidebar') }}">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="{{ site.adsense.client }}" data-ad-slot="{{ site.adsense.slots[ad_pos | default('sidebar')] }}" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
+</div></div>
+{% elif site.adsense.preview_boxes and not page.noindex %}
+<div class="ad ad-preview" aria-hidden="true"><div class="ad-label">スポンサーリンク</div><div class="ad-box">広告枠({{ ad_pos | default('sidebar') }})— AdSense のIDを設定すると広告が入ります</div></div>
+{% endif %}

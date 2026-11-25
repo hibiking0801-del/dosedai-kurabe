@@ -1,0 +1,109 @@
+{
+ "queue": [
+  {
+   "title": "年収別 手取り早見表(300万〜1,500万円)と手取り率の推移",
+   "category": "tedori",
+   "tool": "tedori",
+   "priority": 5,
+   "reason": "エバーグリーン",
+   "added": "2026-11-15"
+  },
+  {
+   "title": "月給30万円の手取りはいくら? 内訳と増やす方法",
+   "category": "tedori",
+   "tool": "tedori",
+   "priority": 5,
+   "reason": "エバーグリーン",
+   "added": "2026-11-15"
+  },
+  {
+   "title": "年収500万円・600万円・700万円の手取りと税負担の違い",
+   "category": "tedori",
+   "tool": "tedori",
+   "priority": 5,
+   "reason": "エバーグリーン",
+   "added": "2026-11-15"
+  },
+  {
+   "title": "厚生年金は平均年収いくらで月いくらもらえる? 早見表",
+   "category": "nenkin",
+   "tool": "nenkin",
+   "priority": 5,
+   "reason": "エバーグリーン",
+   "added": "2026-11-15"
+  },
+  {
+   "title": "年金の繰下げ受給は何歳まで生きれば得か: 損益分岐年齢の計算",
+   "category": "nenkin",
+   "tool": "nenkin",
+   "priority": 5,
+   "reason": "エバーグリーン",
+   "added": "2026-11-15"
+  },
+  {
+   "title": "国民年金の未納期間があると年金はいくら減る?",
+   "category": "nenkin",
+   "tool": "nenkin",
+   "priority": 5,
+   "reason": "エバーグリーン",
+   "added": "2026-11-15"
+  },
+  {
+   "title": "住宅ローン3,000万円・35年の毎月返済額と総返済額(金利別)",
+   "category": "loan",
+   "tool": "loan",
+   "priority": 5,
+   "reason": "エバーグリーン",
+   "added": "2026-11-15"
+  },
+  {
+   "title": "繰上げ返済は期間短縮型と返済額軽減型のどちらが得か",
+   "category": "loan",
+   "tool": "loan",
+   "priority": 5,
+   "reason": "エバーグリーン",
+   "added": "2026-11-15"
+  },
+  {
+   "title": "住宅ローンは年収の何倍まで? 返済負担率の目安",
+   "category": "loan",
+   "tool": "loan",
+   "priority": 5,
+   "reason": "エバーグリーン",
+   "added": "2026-11-15"
+  },
+  {
+   "title": "退職金2,000万円の手取りはいくら? 勤続年数別の税額",
+   "category": "taishoku",
+   "tool": "taishoku",
+   "priority": 5,
+   "reason": "エバーグリーン",
+   "added": "2026-11-15"
+  },
+  {
+   "title": "退職金にかかる税金の計算方法と退職所得控除の早見表",
+   "category": "taishoku",
+   "tool": "taishoku",
+   "priority": 5,
+   "reason": "エバーグリーン",
+   "added": "2026-11-15"
+  },
+  {
+   "title": "iDeCoの一時金受取と退職金の受取時期をずらすと税金はどう変わる?",
+   "category": "taishoku",
+   "tool": "taishoku",
+   "priority": 5,
+   "reason": "エバーグリーン",
+   "added": "2026-11-15"
+  },
+  {
+   "title": "退職金の受け取り方(一時金・年金)で手取りはどう変わるか",
+   "category": "taishoku",
+   "tool": "taishoku",
+   "priority": 5,
+   "reason": "dry-runで消費したため戻す",
+   "added": "2026-11-15"
+  }
+ ],
+ "done": []
+}

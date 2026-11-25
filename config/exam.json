@@ -1,0 +1,14 @@
+{
+  "key": "exam",
+  "_status": "stub — シミュレーション4位。資格試験の過去問DB・一問一答。公的試験の公開問題のみ収録",
+  "site_name": "過去問ドリル",
+  "tagline": "国家試験の過去問を一問一答で",
+  "base_url": "https://example.org",
+  "lang": "ja",
+  "description": "宅建・FP・簿記などの過去問を分野別・年度別に整理。解説付き一問一答。",
+  "author": "編集部",
+  "adsense": { "client": "", "auto_ads": true, "slots": { "top": "", "in_article": "", "sidebar": "" } },
+  "analytics": { "ga4": "" },
+  "categories": [ { "key": "takken", "name": "宅建", "description": "" }, { "key": "fp", "name": "FP", "description": "" } ],
+  "generation": { "model": "claude-opus-5-5", "articles_per_run": 3, "min_chars": 1200, "max_chars": 3000, "require_sources": true }
+}

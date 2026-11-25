@@ -1,0 +1,55 @@
+{
+  "key": "calc",
+  "site_name": "テドリ計算所",
+  "tagline": "手取り・年金・住宅ローン・退職金を、最新の税率と料率で一発計算",
+  "base_url": "https://example.com",
+  "lang": "ja",
+  "description": "給与の手取り、年金見込み額、住宅ローン返済、退職金の手取りを最新の税制・社会保険料率で計算できる無料ツール集。制度改正があれば自動で反映します。",
+  "author": "テドリ計算所 編集部",
+  "adsense": {
+    "client": "ca-pub-XXXXXXXXXXXXXXXX",
+    "auto_ads": true,
+    "slots": {
+      "top": "1111111111",
+      "in_article": "2222222222",
+      "sidebar": "3333333333"
+    }
+  },
+  "analytics": {
+    "ga4": ""
+  },
+  "categories": [
+    {
+      "key": "tedori",
+      "name": "手取り・給与",
+      "description": "月給・年収から手取り額を計算。社会保険料と税金の内訳つき。"
+    },
+    {
+      "key": "nenkin",
+      "name": "年金",
+      "description": "老齢基礎年金・厚生年金の見込み額と、繰上げ・繰下げの損益分岐。"
+    },
+    {
+      "key": "loan",
+      "name": "住宅ローン",
+      "description": "元利均等・元金均等の返済額、総返済額、繰上げ返済の効果。"
+    },
+    {
+      "key": "taishoku",
+      "name": "退職金・税金",
+      "description": "退職所得控除と分離課税による退職金の手取り額。"
+    }
+  ],
+  "generation": {
+    "persona": "あなたは日本の税・社会保険・年金・住宅ローンに詳しい編集者です。読者は「自分の手取りや年金がいくらになるか」を今すぐ知りたい会社員です。",
+    "model": "claude-opus-5-5",
+    "articles_per_run": 2,
+    "min_chars": 1800,
+    "max_chars": 4500,
+    "require_sources": true
+  },
+  "data_label": "税率・料率",
+  "tools_label": "計算ツール",
+  "basis_note": "2025年分の制度・料率で計算しています",
+  "about_blurb": "公的機関が公表する税率・保険料率・年金額をもとに各種計算ツールと解説記事を提供するサイトです。"
+}

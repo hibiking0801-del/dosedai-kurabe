@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<nav class="crumbs"><a href="/">ホーム</a> › {{ category.name }}</nav>
+<h1>{{ category.name }}</h1>
+<p class="lead">{{ category.description }}</p>
+<section class="grid">
+  {% for t in cat_tools %}<a class="card" href="/{{ t.category }}/{{ t.slug }}/"><h2>{{ t.name }}</h2><p>{{ t.lead }}</p></a>{% endfor %}
+</section>
+{% set ad_pos = 'top' %}{% include "ad.html" with context %}
+<h2>解説記事</h2>
+<ul class="articles">{% for a in cat_articles %}<li><a href="{{ a.url }}">{{ a.title }}</a><p>{{ a.description }}</p><small>{{ a.date }}</small></li>{% endfor %}</ul>
+{% endblock %}

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page.title }}{% if not page.is_home %}｜{{ site.site_name }}{% endif %}</title>
+<meta name="description" content="{{ page.description }}">
+<link rel="canonical" href="{{ site.base_url }}{{ page.url }}">
+<meta property="og:type" content="{{ 'article' if page.kind == 'article' else 'website' }}">
+<meta property="og:title" content="{{ page.title }}">
+<meta property="og:description" content="{{ page.description }}">
+<meta property="og:url" content="{{ site.base_url }}{{ page.url }}">
+<meta property="og:site_name" content="{{ site.site_name }}">
+{% if page.noindex %}<meta name="robots" content="noindex,follow">{% endif %}
+{% if page.og_image %}<meta property="og:image" content="{{ page.og_image }}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{{ page.og_image }}">{% else %}<meta name="twitter:card" content="summary">{% endif %}
+<link rel="alternate" type="application/rss+xml" title="{{ site.site_name }}" href="{{ site.base_url }}/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/static/style.css?v={{ build_id }}">
+<link rel="stylesheet" href="/static/ui.css?v={{ build_id }}">
+{% if page.jsonld %}<script type="application/ld+json">{{ page.jsonld | tojson }}</script>{% endif %}
+{% if site.adsense.client %}<meta name="google-adsense-account" content="{{ site.adsense.client }}">{% endif %}
+{% if site.search_console and site.search_console.verification %}<meta name="google-site-verification" content="{{ site.search_console.verification }}">{% endif %}
+{% if site.analytics.ga4 or site.adsense.client %}<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+{% if site.analytics.consent_eea %}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']});{% endif %}
+gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});</script>{% endif %}
+{% if site.adsense.client and site.adsense.auto_ads and not page.noindex %}<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ site.adsense.client }}" crossorigin="anonymous"></script>{% endif %}
+{% if site.analytics.ga4 %}<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.analytics.ga4 }}"></script><script>gtag('js',new Date());gtag('config','{{ site.analytics.ga4 }}');</script>{% endif %}
+</head>
+{% from "icons.html" import icon, logo_mark, chev %}
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">本文へ</a>
+<header class="hd">
+  <div class="hd-in">
+    <a class="logo" href="/" aria-label="{{ site.site_name }} トップへ">{{ logo_mark() }}<span class="logo-txt">{{ site.site_name }}<small>{{ site.logo_sub | default(site.tagline) }}</small></span></a>
+    {% if site.header_cta %}<a class="hd-cta" href="{{ site.header_cta.url }}">{{ site.header_cta.label }}</a>{% endif %}
+    <button class="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav id="drawer" class="drawer" aria-hidden="true" aria-label="サイトメニュー">
+  <div class="drawer-in">
+    {% set menu = site.menu or ([{"name": site.tools_label | default('ツール'), "icon": "income", "items": [] }] ) %}
+    {% for grp in menu %}
+    <div class="dg">
+      <a class="dg-h" href="{{ grp.url or (grp['items'][0][1] if grp['items'] else '/') }}">{{ icon(grp.icon or 'default', 34) }}{{ grp.name }}</a>
+      {% if grp.ages %}<div class="agegrid">{% for a in range(grp.ages[0], grp.ages[1] + 1) %}<a href="/age/{{ a }}/">{{ a }}歳</a>{% endfor %}</div>{% endif %}
+      {% if grp['items'] %}<ul>{% for name, url in grp['items'] %}<li><a href="{{ url }}">{{ name }}</a></li>{% endfor %}</ul>
+      {% elif not site.menu %}<ul>{% for t in tools %}<li><a href="/{{ t.category }}/{{ t.slug }}/">{{ t.name }}</a></li>{% endfor %}{% for c in site.categories %}<li><a href="/{{ c.key }}/">{{ c.name }}</a></li>{% endfor %}<li><a href="/articles/">解説記事</a></li></ul>{% endif %}
+    </div>
+    {% endfor %}
+    {% if site.header_cta %}<div class="drawer-cta"><a class="btn sun block" href="{{ site.header_cta.url }}">{{ site.header_cta.label }}<span class="arr"></span></a></div>{% endif %}
+    <div class="drawer-foot"><a href="/about/">運営者情報</a><a href="/data/">データの出典</a><a href="/privacy/">プライバシーポリシー</a><a href="/ads/">広告について</a><a href="/contact/">お問い合わせ</a></div>
+  </div>
+</nav>
+<div id="main">
+{% block main %}
+<main class="wrap layout">
+  <div class="content">
+    {% block content %}{% endblock %}
+  </div>
+  <aside class="sidebar">
+    <section class="box">
+      <h3>{{ site.tools_label | default('ツール') }}</h3>
+      <div class="tbtns">{% for t in tools %}<a class="tbtn" href="/{{ t.category }}/{{ t.slug }}/">{{ icon(t.icon or 'income', 40) }}<span>{{ t.name }}<small>{{ t.short | default('') }}</small></span>{{ chev() }}</a>{% endfor %}</div>
+    </section>
+    {% include "ad.html" with context %}
+    <section class="box">
+      <h3>新着の解説</h3>
+      <ul class="plain">{% for a in latest_articles[:6] %}<li><a href="{{ a.url }}">{{ a.title }}</a><br><small>{{ a.date }}</small></li>{% endfor %}</ul>
+    </section>
+    <section class="box small">
+      <h3>データの更新日</h3>
+      <p>{{ site.data_label | default('データ') }}: {{ meta.updated }} 更新<br>自動更新パイプラインが公的機関の公表を監視しています。</p>
+    </section>
+  </aside>
+</main>
+{% endblock %}
+</div>
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-grid">
+      <div><a class="logo" href="/" style="color:#fff">{{ logo_mark() }}<span class="logo-txt" style="color:#fff">{{ site.site_name }}<small style="color:#9fb3cc">{{ site.logo_sub | default(site.tagline) }}</small></span></a></div>
+      {% for grp in (site.menu or [])[:4] %}<div><h4>{{ grp.name }}</h4><ul>{% for name, url in (grp['items'] or [])[:6] %}<li><a href="{{ url }}">{{ name }}</a></li>{% endfor %}</ul></div>{% endfor %}
+      <div><h4>このサイトについて</h4><ul><li><a href="/about/">運営者情報・免責事項</a></li><li><a href="/data/">データの出典と計算方法</a></li><li><a href="/privacy/">プライバシーポリシー</a></li><li><a href="/ads/">広告・アフィリエイトについて</a></li><li><a href="/contact/">お問い合わせ</a></li><li><a href="/sitemap.xml">サイトマップ</a></li></ul></div>
+    </div>
+    <p class="ft-note">{{ site.footer_note | default('本サイトの計算結果は概算です。実際の金額は勤務先・年金事務所・税務署・金融機関の案内を優先してください。') }}</p>
+  </div>
+</footer>
+<button class="totop" type="button" aria-label="ページの先頭へ"></button>
+{% if site.header_cta and not page.hide_sticky %}<div class="stickycta"><a class="btn sun" href="{{ site.header_cta.url }}">{{ site.header_cta.label }}<span class="arr"></span></a></div>{% endif %}
+<script src="/static/ui.js?v={{ build_id }}" defer></script>
+<script>window.SITE={{ {"name": site.site_name, "base": site.base_url, "aff": (site.affiliates or {}), "share": (site.share or {}), "buckets": ((site.guardrails or {}).get("share_buckets") or []), "ageRange": ((site.guardrails or {}).get("share_age_range") or [20, 39])} | tojson }};</script>
+<script src="/static/tools.js?v={{ build_id }}" defer></script>
+</body>
+</html>
