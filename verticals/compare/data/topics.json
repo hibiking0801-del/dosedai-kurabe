@@ -1,6 +1,14 @@
 {
  "queue": [
   {
+   "title": "今年の貯金額は同世代の上位何%? 年末に確認したい中央値",
+   "category": "savings",
+   "tool": "savings",
+   "priority": 2,
+   "reason": "季節トピック",
+   "added": "2026-12-01"
+  },
+  {
    "title": "28歳の平均年収はいくら? 男女別の中央値と『上位30%』のライン",
    "category": "age",
    "tool": "income",
@@ -79,6 +87,54 @@
    "priority": 5,
    "reason": "エバーグリーン",
    "added": "2026-11-16"
+  },
+  {
+   "title": "20代後半の年収が高い都道府県ランキングと、東京との差の正体",
+   "category": "pref",
+   "tool": "income",
+   "priority": 5,
+   "reason": "エバーグリーン",
+   "added": "2026-12-01"
+  },
+  {
+   "title": "地方から東京に転職すると20代の年収はいくら上がる? 都道府県別の差",
+   "category": "pref",
+   "tool": "income",
+   "priority": 5,
+   "reason": "エバーグリーン",
+   "added": "2026-12-01"
+  },
+  {
+   "title": "同じ県内でも大企業と中小で20代の年収はいくら違う? 都道府県別の企業規模差",
+   "category": "pref",
+   "tool": "income",
+   "priority": 5,
+   "reason": "エバーグリーン",
+   "added": "2026-12-01"
+  },
+  {
+   "title": "20代後半で年収が高い職種ランキング上位20と、その共通点",
+   "category": "job",
+   "tool": "income",
+   "priority": 5,
+   "reason": "エバーグリーン",
+   "added": "2026-12-01"
+  },
+  {
+   "title": "ITエンジニア(ソフトウェア作成者)の年齢別年収と、30代でどこまで伸びるか",
+   "category": "job",
+   "tool": "income",
+   "priority": 5,
+   "reason": "エバーグリーン",
+   "added": "2026-12-01"
+  },
+  {
+   "title": "看護師・保育士・介護職の20代の年収を全職種平均と比べる",
+   "category": "job",
+   "tool": "income",
+   "priority": 5,
+   "reason": "エバーグリーン",
+   "added": "2026-12-01"
   }
  ],
  "done": []
