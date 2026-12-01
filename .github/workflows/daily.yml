@@ -17,6 +17,9 @@ concurrency: { group: publish, cancel-in-progress: false }
 jobs:
   publish:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     env:
       VERTICAL: ${{ github.event.inputs.vertical || 'compare' }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -44,5 +47,7 @@ jobs:
           git diff --cached --quiet || git commit -m "chore($VERTICAL): autonomous publish $(date -u +%F)"
           git push || (git pull --rebase && git push)
       - uses: actions/upload-pages-artifact@v3
-        with: { path: public/${{ env.VERTICAL }} }
-      - uses: actions/deploy-pages@v4
+        with:
+          path: public/${{ env.VERTICAL }}
+      - id: deployment
+        uses: actions/deploy-pages@v4
